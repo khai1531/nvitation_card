@@ -37,7 +37,7 @@
 
         <div class="sub">Trân trọng mời</div>
 
-        <div class="name">Bạn</div>
+        <div class="name" id="guestName">Bạn</div>
 
         <div class="desc">đến tham dự buổi tiệc sinh nhật</div>
 
@@ -90,6 +90,14 @@ function openCard() {
         }, 600);
 
     }, 1200);
+}
+
+// 🎯 lấy tên người nhận
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+if (name) {
+    document.getElementById("guestName").innerText = "Bạn " + decodeURIComponent(name);
 }
 </script>
 
