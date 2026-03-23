@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sinh nhật Phạm Khải</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="openCard()">
+
+    <div class="slash"></div>
+    <div class="blood"></div>
+
+    <!-- RỒNG BAY -->
+    <img src="dragon.png" class="dragon" id="dragon">
+
+    <div class="overlay-text">開</div>
+
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<div id="content">
+
+    <div class="text-box">
+
+        <div class="title">誕生日 PHẠM KHẢI 誕生日</div>
+
+        <div class="sub">Trân trọng mời</div>
+
+        <div class="name">Bạn</div>
+
+        <div class="desc">đến tham dự buổi tiệc sinh nhật</div>
+
+        <div class="info">
+            🎉 Sinh nhật Phạm Khải<br>
+            📅 19:00 - 31/03/2026<br>
+            📍 Nhà Khải
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function openCard() {
+
+    const overlay = document.getElementById("overlay");
+    const slash = document.querySelector(".slash");
+    const blood = document.querySelector(".blood");
+    const dragon = document.getElementById("dragon");
+    const content = document.getElementById("content");
+
+    // ⚔️ chém
+    slash.classList.add("slash-animate");
+
+    // 🩸 máu
+    setTimeout(() => {
+        blood.classList.add("blood-animate");
+    }, 150);
+
+    // 🐉 rồng
+    setTimeout(() => {
+        dragon.classList.add("dragon-burst");
+    }, 250);
+
+    // mở thiệp
+    setTimeout(() => {
+        overlay.style.opacity = "0";
+
+        setTimeout(() => {
+            overlay.style.display = "none";
+
+            content.style.display = "block";
+
+            setTimeout(() => {
+                content.classList.add("show");
+            }, 50);
+
+            document.getElementById("music").play();
+        }, 600);
+
+    }, 1200);
+}
+</script>
+
+</body>
+</html>
